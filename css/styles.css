@@ -106,7 +106,7 @@ p.blockquote { font-family: 'Roboto', sans-serif; font-style:italic; font-weight
 a {text-decoration:none; color:#333;}
 a:hover { text-decoration:none; color:#333; }
 span.arrow {font:13px 'Roboto', sans-serif; }
-input, textarea, select { padding:6px 4px 4px 6px; width:228px; height:18px; font-family:'Roboto', sans-serif; font-size:15px; border:1px solid #2b2b2b;  -webkit-transition: all 0.2s ease 0s; -moz-transition: all 0.2s ease 0s; -o-transition: all 0.2s ease 0s; transition: all 0.2s ease 0s; float:none; display:block;}
+input, textarea, select { padding:6px 4px 4px 6px; width:228px; height:18px; font-family:'Roboto', sans-serif; font-size:15px; border:1px solid #2b2b2b; border-radius:6px; -webkit-transition: all 0.2s ease 0s; -moz-transition: all 0.2s ease 0s; -o-transition: all 0.2s ease 0s; transition: all 0.2s ease 0s; float:none; display:block;}
 /* End Typography
 --------------------------------------------------------------------------------------------------------*/
 
