@@ -88,7 +88,7 @@ h4.about_par_text {padding:3px 30px 0 30px;  font-size:16px;}
 /* =Preloader
 --------------------------------------------------------------------------------------------------------*/
 #preloader { position:absolute; top:0; left:0; right:0; bottom:0; background-color:#000; z-index:99; }
-#status { width:200px; height:200px; position:absolute; left:50%; top:50vh; background-image:url(../images/icons/ajax-loader.gif); background-repeat:no-repeat; background-position:center; margin:-100px 0 0 -100px;}
+#status { width:200px; height:200px; position:fixed; left:50%; top:50vh; background-image:url(../images/icons/ajax-loader.gif); background-repeat:no-repeat; background-position:center; margin:-100px 0 0 -100px;}
 /* End Preloader
 --------------------------------------------------------------------------------------------------------*/
 
@@ -147,6 +147,8 @@ h3 {padding-top:18px; padding-bottom:6px; color:#333;}
 .det .col-text {height:auto; padding-bottom:40px; }
 .bottom {position:absolute; bottom:0; padding-bottom:36px; }
 .break { height:20px; position:relative; }
+/* Images of sections that haven't been opened yet: no box, so loading="lazy" really holds them back until Home has loaded (see jquery.isotope.load_home.js) */
+.js .element:not(.home):not(.opened) img { display:none; }
 .images { display:block; position:relative; width:auto; overflow:hidden;}
 .overflow {overflow:hidden; }
 /* =End Main Content

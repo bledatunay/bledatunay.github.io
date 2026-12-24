@@ -73,6 +73,12 @@ td {
    outline: 0;
 }
 
+/* width/height attributes only reserve space (aspect ratio) until an image loads */
+img {
+   width: auto;
+   height: auto;
+}
+
 body {
    line-height: 1;
    color: black;
