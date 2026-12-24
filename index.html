@@ -18,6 +18,7 @@
 	<title>Bleda Tünay | UI/UX Designer</title>
 	<link rel="canonical" href="https://www.bledatunay.com/"/>
 	<link rel="shortcut icon" type="image/png" href="favicon.png"/>
+	<link rel="preconnect" href="https://mc.yandex.ru"/>
 	<link href="css/reset.css" rel="stylesheet" type="text/css" media="screen"/>
 	<link href="css/styles.css" rel="stylesheet" type="text/css" media="screen"/>
 	<link href="css/flexslider.css" rel="stylesheet" type="text/css" media="screen"/>
@@ -57,13 +58,22 @@
 		</noscript>
 
 		<!-- Global site tag (gtag.js) - Google Analytics -->
-		<script defer src="https://www.googletagmanager.com/gtag/js?id=G-B1R7BPGFGW"></script>
-		<script defer>
+		<script>
 			window.dataLayer = window.dataLayer || [];
 			function gtag(){dataLayer.push(arguments);}
 			gtag('js', new Date());
 
 			gtag('config', 'G-B1R7BPGFGW');
+
+			// Fetched once the page is showing, so it never holds up the loading screen
+			window.addEventListener('load', function(){
+				setTimeout(function(){
+					var script = document.createElement('script');
+					script.async = true;
+					script.src = 'https://www.googletagmanager.com/gtag/js?id=G-B1R7BPGFGW';
+					document.head.appendChild(script);
+				}, 1500);
+			});
 		</script>
 	
 		<!-- Schema Itemprops -->
@@ -2672,7 +2682,9 @@
 	   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
 	   m[i].l=1*new Date();
 	   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-	   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+	   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r;
+	   // Fetched as soon as the page has loaded, so it never holds up the loading screen
+	   m.addEventListener("load",function(){a.parentNode.insertBefore(k,a)})})
 	   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
 
 	   ym(94326141, "init", {
