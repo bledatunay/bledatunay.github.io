@@ -57,13 +57,22 @@
 		</noscript>
 
 		<!-- Global site tag (gtag.js) - Google Analytics -->
-		<script defer src="https://www.googletagmanager.com/gtag/js?id=G-B1R7BPGFGW"></script>
-		<script defer>
+		<script>
 			window.dataLayer = window.dataLayer || [];
 			function gtag(){dataLayer.push(arguments);}
 			gtag('js', new Date());
 
 			gtag('config', 'G-B1R7BPGFGW');
+
+			// Fetched once the page is showing, so it never holds up the loading screen
+			window.addEventListener('load', function(){
+				setTimeout(function(){
+					var script = document.createElement('script');
+					script.async = true;
+					script.src = 'https://www.googletagmanager.com/gtag/js?id=G-B1R7BPGFGW';
+					document.head.appendChild(script);
+				}, 1500);
+			});
 		</script>
 	
 		<!-- Schema Itemprops -->
