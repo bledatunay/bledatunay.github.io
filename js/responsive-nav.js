@@ -5,11 +5,22 @@ jQuery(document).ready(function(){
 	
 	jQuery('#nav-button').click(function() {
 		jQuery('#options').toggle();
+		updateExpanded();
+	}).keydown(function(e) {
+		if ( e.which === 13 || e.which === 32 ) { // Enter, Space
+			e.preventDefault();
+			jQuery(this).click();
+		}
 	});
+	
+	function updateExpanded() {
+		jQuery('#nav-button').attr('aria-expanded', String(jQuery('#options').is(':visible')));
+	}
 	
 	jQuery('#options li a').click(function() {
 		if ( jQuery(window).width() < mobileMax ) {
 			jQuery('#options').hide();
+			updateExpanded();
 		}
 	});
 	
@@ -19,6 +30,7 @@ jQuery(document).ready(function(){
 		if ( width === lastWidth ) { return; }
 		lastWidth = width;
 		jQuery('#options').toggle( width > mobileMax );
+		updateExpanded();
 	});
 	
 });

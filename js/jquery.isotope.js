@@ -1390,7 +1390,7 @@
               "attempted to call method '" + options + "'" );
           return;
         }
-        if ( !$.isFunction( instance[options] ) || options.charAt(0) === "_" ) {
+        if ( typeof instance[options] !== "function" || options.charAt(0) === "_" ) {
           logError( "no such method '" + options + "' for isotope instance" );
           return;
         }
