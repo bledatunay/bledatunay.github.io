@@ -1,7 +1,8 @@
 
 
 function validEmail(email) { // see:
-  var re = /^([\w-]+(?:\.[\w-]+)*)@((?:[\w-]+\.)*\w[\w-]{0,66})\.([a-z]{2,6}(?:\.[a-z]{2})?)$/i;
+  // deliberately permissive: something@domain.tld, incl. "+" tags and long TLDs
+  var re = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)*\.[^\s@.]{2,}$/;
 
   return re.test(email);
 }
@@ -59,6 +60,27 @@ function getFormData() {
   return data;
 }
 
+// true only if the server accepted the message
+function isSuccessResponse(xhr) {
+  if (xhr.status < 200 || xhr.status >= 300) { return false; }
+  try {
+    return JSON.parse(xhr.responseText).result !== "error";
+  } catch (e) {
+    return true; // not JSON: the status code is all we have
+  }
+}
+
+function showSendError() {
+  document.getElementById("gform").style.display = "block";
+  document.getElementById("thankyou_message").style.display = "none";
+  document.getElementById("cs-email").style.display = "none";
+  document.getElementById("cs-name").style.display = "none";
+  document.getElementById("cs-message").style.display = "none";
+  document.getElementById("cs-load").style.display = "none";
+  document.getElementById("cs-error").style.display = "block";
+  document.getElementById("cs-button-submit").disabled = false;
+}
+
 function handleFormSubmit(event) {  // handles form submit withtout any jquery
     
   event.preventDefault();           // we are submitting via xhr below
@@ -103,9 +125,18 @@ function handleFormSubmit(event) {  // handles form submit withtout any jquery
     xhr.open('POST', url);
     xhr.withCredentials = false;
     xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-    xhr.onreadystatechange = function() {
+    xhr.onload = function() {
         console.log( xhr.status, xhr.statusText )
         console.log(xhr.responseText);
+        if (!isSuccessResponse(xhr)) {
+            showSendError();
+            // the reCAPTCHA token is single-use: ask for a new one, solving it re-enables the button
+            if (window.grecaptcha && window.grecaptcha.reset) {
+                window.grecaptcha.reset();
+                document.getElementById("cs-button-submit").disabled = true;
+            }
+            return;
+        }
         document.getElementById("gform").style.display = "none"; // hide form
         document.getElementById("thankyou_message").style.display = "block";
         return;
@@ -117,14 +148,7 @@ function handleFormSubmit(event) {  // handles form submit withtout any jquery
     xhr.send(encoded);
 	xhr.onerror = function() {
 		console.log("An error occurred - probably a JavaScript blocker.")
-		document.getElementById("gform").style.display = "block";
-        document.getElementById("thankyou_message").style.display = "none";
-		document.getElementById("cs-email").style.display = "none";
-		document.getElementById("cs-name").style.display = "none";
-		document.getElementById("cs-message").style.display = "none";
-		document.getElementById("cs-load").style.display = "none";
-		document.getElementById("cs-error").style.display = "block";
-		document.getElementById("cs-button-submit").disabled = false;
+		showSendError();
 	}
   }
 }

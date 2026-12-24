@@ -1,3 +1,32 @@
+// Images in sections other than Home are only downloaded once their section is needed.
+function filterFromHash(hash) {
+  return decodeURIComponent(hash.substring(hash.indexOf('#')).replace('#filter=', '').replace(/\+/g, ' '));
+}
+
+function loadSectionImages(filter) {
+  return jQuery('#container .element').filter(filter).each(function() {
+    jQuery(this).find('img[loading="lazy"]').attr('loading', 'eager');
+  });
+}
+
+function openSections(filter) {
+  loadSectionImages(filter).addClass('opened');
+}
+
+jQuery(function(){
+  // Arriving on a direct link to a section: the preloader waits for its first images,
+  // the remaining slides and lightbox thumbnails follow after the page has loaded
+  if (window.location.hash.indexOf('filter=') !== -1) {
+    jQuery('#container .element').filter(filterFromHash(window.location.hash)).addClass('opened')
+      .find('img[loading="lazy"]').not('.slides li + li img, a[data-lightbox] img').attr('loading', 'eager');
+  }
+
+  // Head start on the images when a visitor is about to open a section
+  jQuery(document).on('mouseenter touchstart focusin', 'a[href*="filter="]', function(){
+    loadSectionImages(filterFromHash(jQuery(this).attr('href')));
+  });
+});
+
 jQuery(window).load(function(){
 
   var defaultOptions = {
@@ -10,10 +39,11 @@ jQuery(window).load(function(){
   // --- NEW: Read the hash on page load ---
   var initialFilter = defaultOptions.filter;
   if (window.location.hash && window.location.hash.indexOf('filter=') !== -1) {
-    var hashPart = window.location.hash;
-    initialFilter = decodeURIComponent(hashPart.replace('#filter=', '').replace(/\+/g, ' '));
+    initialFilter = filterFromHash(window.location.hash);
   }
   // ----------------------------------------
+
+  openSections(initialFilter);
 
   if ( $('.flexslider')[0] ) {
     jQuery('.flexslider').flexslider({
@@ -81,10 +111,8 @@ jQuery(window).load(function(){
       var $this = $(this);
       changeSelectedLink( $this );
       
-      var href = $this.attr('href');
-      var hashPart = href.substring(href.indexOf('#')); 
-      
-      var filterValue = decodeURIComponent(hashPart.replace('#filter=', '').replace(/\+/g, ' '));
+      var filterValue = filterFromHash($this.attr('href'));
+      openSections(filterValue);
       
       // Update Isotope directly
       $container.isotope({ filter: filterValue });

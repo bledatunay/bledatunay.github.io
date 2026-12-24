@@ -147,6 +147,8 @@ h3 {padding-top:18px; padding-bottom:6px; color:#333;}
 .det .col-text {height:auto; padding-bottom:40px; }
 .bottom {position:absolute; bottom:0; padding-bottom:36px; }
 .break { height:20px; position:relative; }
+/* Images of sections that haven't been opened yet: no box, so loading="lazy" really defers them (see jquery.isotope.load_home.js) */
+.js .element:not(.home):not(.opened) img { display:none; }
 .images { display:block; position:relative; width:auto; overflow:hidden;}
 .overflow {overflow:hidden; }
 /* =End Main Content

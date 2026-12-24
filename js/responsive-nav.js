@@ -1,32 +1,24 @@
 jQuery(document).ready(function(){
 	
+	var mobileMax = 729.5;
+	var lastWidth = jQuery(window).width();
+	
 	jQuery('#nav-button').click(function() {
-			jQuery('#options').toggle();
+		jQuery('#options').toggle();
 	});
 	
-	if ( jQuery(window).width() < 729.5) {
 	jQuery('#options li a').click(function() {
+		if ( jQuery(window).width() < mobileMax ) {
 			jQuery('#options').hide();
-		});
-	}
-	
-	jQuery(window).resize(function() {
-		if ( jQuery(window).width() < 729.5) {
-			jQuery('#options').hide();
-			jQuery('#options li a').click(function() {
-				jQuery('#options').hide();
-			});
 		}
 	});
 	
 	jQuery(window).resize(function() {
-		if ( jQuery(window).width() > 729.5) {
-			jQuery('#options').show();
-			jQuery('#options li a').click(function() {
-				jQuery('#options').show();
-			});
-		}
+		// Phones fire resize when the address bar slides in or out: only a width change matters
+		var width = jQuery(window).width();
+		if ( width === lastWidth ) { return; }
+		lastWidth = width;
+		jQuery('#options').toggle( width > mobileMax );
 	});
 	
-});	
-	
+});
