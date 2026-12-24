@@ -10,9 +10,7 @@
  */
 
  /* Browser Resets */
-.flex-container a:active,
 .flexslider a:active,
-.flex-container a:focus,
 .flexslider a:focus  {outline: none;}
 .slides,
 .flex-control-nav,
@@ -22,13 +20,9 @@
 *********************************/ 
 .flexslider {margin: 0; padding: 0; }
 .flexslider .slides > li {display: none; -webkit-backface-visibility: hidden;} /* Hide the slides before the JS is loaded. Avoids image jumping */
-/*.flexslider .slides img {width: 100%; display: block;}*/
-.flex-pauseplay span {text-transform: capitalize;}
 
 /* Clearfix for the .slides element */
-.slides:after {content: "."; display: block; clear: both; visibility: hidden; line-height: 0; height: 0;} 
-html[xmlns] .slides {display: block;} 
-* html .slides {height: 1%;}
+.slides:after {content: "."; display: block; clear: both; visibility: hidden; line-height: 0; height: 0;}
 
 /* No JavaScript Fallback */
 /* If you are not using another script, such as Modernizr, make sure you
@@ -39,20 +33,15 @@ html[xmlns] .slides {display: block;}
 /* FlexSlider Default Theme
 *********************************/
 .flexslider { position:relative;}
-.flex-viewport {max-height: 2000px; -webkit-transition: all 1s ease; -moz-transition: all 1s ease; transition: all 1s ease;}
-.loading .flex-viewport {max-height: 300px;}
-.flexslider .slides {zoom: 1;}
-
-.carousel li {margin-right: 5px}
+.flex-viewport {max-height: 2000px; transition: all 1s ease;}
 
 /* Direction Nav */
 .flex-direction-nav {height: 0; z-index:20;}
-.flex-direction-nav a { font-size:36px; text-shadow: 0 0 3px rgba(0,0,0,1); color:white; margin: 0px 0 0; z-index:20; display: block; position: absolute; top: 50%; margin-top:-18px; cursor: pointer; display:inline-block; width:18px; height:36px; border:1px solid #fff; opacity: 0; -webkit-transition: all 0.2s ease 0s; -moz-transition: all 0.2s ease 0s; -o-transition: all 0.2s ease 0s; transition: all 0.2s ease 0s;}
+.flex-direction-nav a { font-size:36px; text-shadow: 0 0 3px rgba(0,0,0,1); color:white; margin: 0px 0 0; z-index:20; display: block; position: absolute; top: 50%; margin-top:-18px; cursor: pointer; display:inline-block; width:18px; height:36px; border:1px solid #fff; opacity: 0; transition: all 0.2s ease 0s;}
 
 .flex-direction-nav .flex-next {right: 24px; border: 0; }
 .flex-direction-nav .flex-prev {left: 24px; border: 0; }
 
-/*.flex-direction-nav a { margin: 0px 0 0; z-index:20; display: block; position: absolute; cursor: pointer; text-indent: -9999px; opacity: 0; -webkit-transition: all 0.2s ease 0s; -moz-transition: all 0.3s ease 0s; -o-transition: all 0.3s ease 0s; transition: all 0.3s ease 0s; display:inline-block; width:80px; height:100%; background:#ffffff40; top:0px; }*/
 
 .flex-direction-nav a:focus-visible {opacity: 1; outline: 3px solid #4d90fe;}
 .flexslider:hover .flex-next {opacity: 1;}
@@ -60,14 +49,8 @@ html[xmlns] .slides {display: block;}
 .flexslider:hover .flex-control-nav {opacity: 1;}
 
 /* Control Nav */
-.flex-control-nav {width: 100%; height:11px; position: absolute; bottom: 18px; text-align: center; display:block; opacity: 0; -webkit-transition: all 0.2s ease 0s; -moz-transition: all 0.2s ease 0s; -o-transition: all 0.2s ease 0s; transition: all 0.2s ease 0s;}
-.flex-control-nav li {margin: 0 6px; display: inline-block; zoom: 1; *display: inline;}
-.flex-control-paging li a {width: 11px; height: 11px; display: block; background: rgba(255,255,255,0.5); cursor: pointer; text-indent: -9999px; -webkit-border-radius: 20px; -moz-border-radius: 20px; -o-border-radius: 20px; border-radius: 20px; box-shadow: 0 0 3px rgba(0,0,0,0.6); -webkit-transition: all 0.4s ease 0s; -moz-transition: all 0.4s ease 0s; -o-transition: all 0.4s ease 0s; transition: all 0.4s ease 0s;}
+.flex-control-nav {width: 100%; height:11px; position: absolute; bottom: 18px; text-align: center; display:block; opacity: 0; transition: all 0.2s ease 0s;}
+.flex-control-nav li {margin: 0 6px; display: inline-block;}
+.flex-control-paging li a {width: 11px; height: 11px; display: block; background: rgba(255,255,255,0.5); cursor: pointer; text-indent: -9999px; border-radius: 20px; box-shadow: 0 0 3px rgba(0,0,0,0.6); transition: all 0.4s ease 0s;}
 .flex-control-paging li a:hover {background: rgba(255,255,255,0.7); }
-.flex-control-paging li a.flex-active {background: rgba(255,255,255,1); cursor: default; box-shadow: 0 0 4px rgba(0,0,0,1); width:24px;}}
-
-.flex-control-thumbs {margin: 5px 0 0; position: static; overflow: hidden;}
-.flex-control-thumbs li {width: 25%; float: left; margin: 0;}
-.flex-control-thumbs img {width: 100%; display: block; opacity: .7; cursor: pointer;}
-.flex-control-thumbs img:hover {opacity: 1;}
-.flex-control-thumbs .flex-active {opacity: 1; cursor: default;}
+.flex-control-paging li a.flex-active {background: rgba(255,255,255,1); cursor: default; box-shadow: 0 0 4px rgba(0,0,0,1); width:24px;}
