@@ -97,7 +97,7 @@ jQuery(function(){
   });
 });
 
-jQuery(window).load(function(){
+jQuery(window).on("load", function(){
 
   var defaultOptions = {
     filter: '.home',
@@ -209,7 +209,7 @@ jQuery(window).load(function(){
     
 });
 
-jQuery(window).load(function(){
+jQuery(window).on("load", function(){
   setTimeout(function(){
     jQuery('#container').isotope('reLayout');
   }, 1000);
