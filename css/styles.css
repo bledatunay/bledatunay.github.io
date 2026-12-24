@@ -229,6 +229,10 @@ ul.social a {text-indent:-9000px; text-decoration:none; height:24px; width:24px;
 .isotope-item { z-index: 2; display:block;}
 .isotope-hidden.isotope-item { pointer-events: none; z-index: 1;}
 .isotope-none.isotope-item {display:none;}
+/* Mobile only, see retina-responsive.css */
+#nav-button {display:none;}
+/* Keeps the links around hidden cards out of the keyboard tab order */
+a:has(> .isotope-none) {display:none;}
 /**** Isotope CSS3 transitions ****/
 .isotope, .isotope .isotope-item { -webkit-transition-duration: 0.8s; -moz-transition-duration: 0.8s; -ms-transition-duration: 0.8s; -o-transition-duration: 0.8s; transition-duration: 0.8s; }
 .isotope { -webkit-transition-property: height, width; -moz-transition-property: height, width; -ms-transition-property: height, width; -o-transition-property: height, width; transition-property: height, width; }

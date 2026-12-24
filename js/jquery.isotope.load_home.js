@@ -57,6 +57,16 @@ function openWhenReady(filter, open) {
   }, MAX_IMAGE_WAIT);
 }
 
+// The link that was activated may be gone now, so continue from the opened section
+function focusSection(filter) {
+  var $opened = jQuery('#container .element').filter(filter);
+  var section = $opened.filter('.det')[0] || $opened[0];
+  if (section && !document.activeElement.closest('#options')) {
+    section.setAttribute('tabindex', '-1');
+    section.focus({ preventScroll: true });
+  }
+}
+
 // Overview cards first, then the detail pages, a few images at a time
 function loadRemainingImages() {
   if (navigator.connection && navigator.connection.saveData) { return; }
@@ -169,7 +179,7 @@ jQuery(window).load(function(){
 
     $(document).off('click', 'a[href*="filter="]').on('click', 'a[href*="filter="]', function(e){
       e.preventDefault(); 
-      e.stopImmediatePropagation(); // Stops the BBQ plugin from hearing this click event!
+      e.stopImmediatePropagation();
       
       var $this = $(this);
       changeSelectedLink( $this );
@@ -177,8 +187,10 @@ jQuery(window).load(function(){
       var filterValue = filterFromHash($this.attr('href'));
       
       // Update Isotope directly
+      var byKeyboard = e.originalEvent && e.originalEvent.detail === 0;
       openWhenReady(filterValue, function(){
         $container.isotope({ filter: filterValue });
+        if (byKeyboard) { focusSection(filterValue); }
       });
 
       // FORCE STRIP URL: Replaces the address bar layout instantly with zero hash traces

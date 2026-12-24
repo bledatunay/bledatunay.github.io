@@ -1,0 +1,73 @@
+/*!
+ * Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com
+ * License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License)
+ * Copyright 2024 Fonticons, Inc.
+  * Subset with only the icons this site uses. To add one, add its rule here and
+ * its glyph to the font files (pyftsubset).
+ */
+
+.fa,
+.fab {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  display: inline-block;
+  font-style: normal;
+  font-variant: normal;
+  line-height: 1;
+  text-rendering: auto; }
+
+.fa {
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900; }
+
+.fab {
+  font-family: "Font Awesome 6 Brands";
+  font-weight: 400; }
+
+.fa::before,
+.fab::before {
+  content: var(--fa); }
+
+.fa-ul {
+  list-style-type: none;
+  margin-left: 2.5em;
+  padding-left: 0; }
+  .fa-ul > li {
+    position: relative; }
+
+.fa-li {
+  left: -2em;
+  position: absolute;
+  text-align: center;
+  width: 2em;
+  line-height: inherit; }
+
+@font-face {
+  font-family: "Font Awesome 6 Free";
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url("../webfonts/fa-solid-subset.woff2") format("woff2"); }
+
+@font-face {
+  font-family: "Font Awesome 6 Brands";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../webfonts/fa-brands-subset.woff2") format("woff2"); }
+
+.fa-angle-left { --fa: "\f104"; }
+.fa-angle-right { --fa: "\f105"; }
+.fa-book { --fa: "\f02d"; }
+.fa-calendar { --fa: "\f133"; }
+.fa-chrome { --fa: "\f268"; }
+.fa-clock { --fa: "\f017"; }
+.fa-envelope { --fa: "\f0e0"; }
+.fa-firefox { --fa: "\f269"; }
+.fa-gamepad { --fa: "\f11b"; }
+.fa-graduation-cap { --fa: "\f19d"; }
+.fa-home { --fa: "\f015"; }
+.fa-magnifying-glass { --fa: "\f002"; }
+.fa-star { --fa: "\f005"; }
+.fa-times { --fa: "\f00d"; }
+.fa-user { --fa: "\f007"; }
